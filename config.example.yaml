@@ -1,0 +1,42 @@
+# OpenAlex polite-pool identifier. Setting an email gets your requests routed
+# to a faster, more reliable pool and gives OpenAlex someone to contact if
+# something goes wrong. See https://docs.openalex.org/how-to-use-the-api/rate-limits-and-authentication
+mailto: "you@example.com"
+
+# Target institution. UChicago's OpenAlex ID is stable; you can verify with
+#   curl 'https://api.openalex.org/institutions?search=university+of+chicago'
+institution:
+  name: "University of Chicago"
+  openalex_id: "I40347166"
+  ror_id: "024mw5h28"
+
+# Inclusive lower bound on publication date. The pipeline never fetches papers
+# published before this date, regardless of how many days have passed since
+# the last run.
+from_publication_date: "2025-01-01"
+
+# SQLite database path (relative to project root).
+db_path: "data/publications.db"
+
+# How far back to look on each incremental run, as a safety margin. The
+# pipeline asks OpenAlex for works updated since (last_successful_run -
+# overlap_days) to catch late-arriving updates. 2 days is a sensible default.
+incremental_overlap_days: 2
+
+# Logging
+log_level: "INFO"
+log_dir: "logs"
+
+# OpenAlex client behavior
+openalex:
+  per_page: 200          # OpenAlex max
+  min_request_interval_seconds: 0.15  # ~7 req/sec, well under polite-pool limit
+  max_retries: 5
+  timeout_seconds: 30
+  # OpenAlex moved the `from_updated_date` filter to paid tiers (Premium /
+  # Institutional / Partner). On the free plan it returns HTTP 429 with
+  # "Plan upgrade required". Default false → pipeline full-sweeps each run
+  # and relies on idempotent upserts (records_inserted in the runs table is
+  # still the right "new since last run" signal). Set true only if you have
+  # a paid OpenAlex key.
+  use_updated_date_filter: false

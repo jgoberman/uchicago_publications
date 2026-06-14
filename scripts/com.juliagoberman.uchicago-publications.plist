@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+    Install:
+        cp scripts/com.juliagoberman.uchicago-publications.plist ~/Library/LaunchAgents/
+        launchctl load ~/Library/LaunchAgents/com.juliagoberman.uchicago-publications.plist
+
+    Notes:
+      * Runs daily at 06:30 local. If the laptop is asleep at that time,
+        launchd runs the job the next time the machine is awake.
+      * Edit ProgramArguments[0] and WorkingDirectory if your project lives
+        elsewhere. The path below intentionally uses /Users/juliagoberman/...
+        so that the trailing-space parent dir (claude_code_projects ) is preserved.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.juliagoberman.uchicago-publications</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/juliagoberman/Downloads/claude_code_projects /uchicago_publications/scripts/run_daily.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/juliagoberman/Downloads/claude_code_projects /uchicago_publications</string>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>6</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/juliagoberman/Downloads/claude_code_projects /uchicago_publications/logs/launchd.out.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/juliagoberman/Downloads/claude_code_projects /uchicago_publications/logs/launchd.err.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+    </dict>
+</dict>
+</plist>

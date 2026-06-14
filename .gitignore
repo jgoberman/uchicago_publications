@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/
+
+# Local config (contains polite-pool email)
+config.yaml
+
+# Data and logs: keep folders, ignore contents
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
